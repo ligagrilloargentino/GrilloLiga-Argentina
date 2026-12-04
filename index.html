@@ -2202,6 +2202,104 @@ body.cg-teclado-on #cg-pista-btn, body.cg-teclado-on #cg-saltar-btn{ display:non
   .com-equipo{ border-right:0; border-bottom:3px solid #161310; }
   .com-equipo:last-child{ border-bottom:0; }
 }
+/* ===== COPA GRILLO ===== */
+.copa-banner{ display:flex; align-items:center; gap:14px; width:100%; text-align:left; cursor:pointer; margin:0 0 14px; padding:12px 16px;
+  background:#161310; color:#fff; border:0; border-left:8px solid #D4AF37; border-radius:6px; box-shadow:0 6px 18px rgba(40,28,12,.18); font-family:'Alegreya Sans',sans-serif; }
+.copa-banner:hover{ filter:brightness(1.12); }
+.copa-banner-ico{ font-size:28px; flex:0 0 auto; }
+.copa-banner-txt{ flex:1 1 auto; min-width:0; }
+.copa-banner-txt b{ display:block; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-style:italic; font-size:24px; letter-spacing:1px; line-height:1; color:#D4AF37; }
+.copa-banner-txt small{ display:block; font-size:13px; color:#d8d2c4; margin-top:3px; }
+.copa-banner-ir{ flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:18px; background:#B33B22; padding:6px 12px; border-radius:4px; }
+#panel-copa .rps-volver{ margin-bottom:12px; }
+.copa-ediciones{ display:flex; gap:6px; flex-wrap:wrap; margin:0 0 12px; }
+.copa-ediciones button{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:15px; letter-spacing:1px; text-transform:uppercase; padding:6px 14px; border-radius:4px;
+  border:2px solid #161310; background:var(--card); color:var(--text); cursor:pointer; }
+.copa-ediciones button.activo{ background:#161310; color:#D4AF37; }
+.copa-subtabs{ display:flex; gap:0; overflow-x:auto; scrollbar-width:none; background:#161310; border-top:4px solid #D4AF37; -webkit-overflow-scrolling:touch; }
+.copa-subtabs::-webkit-scrollbar{ display:none; }
+.copa-subtabs button{ flex:0 0 auto; font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; letter-spacing:1px; text-transform:uppercase; color:#d8d2c4;
+  background:transparent; border:0; border-bottom:4px solid transparent; padding:11px 14px 8px; cursor:pointer; min-height:44px; }
+.copa-subtabs button.activo{ color:#fff; border-bottom-color:#B33B22; }
+.copa-cuerpo{ padding:16px 20px 20px; }
+.copa-h{ font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; font-size:21px; margin:6px 0 10px; border-top:4px solid #161310; padding-top:6px; color:#161310; }
+.copa-h small{ font-weight:600; font-size:13px; letter-spacing:1px; color:#7a705e; margin-left:8px; }
+.copa-campeon{ display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:center; padding:16px; margin-bottom:16px; border:3px solid #161310; background:linear-gradient(135deg,#fff 0%,#F7EFD6 100%); }
+.copa-campeon-copa{ font-size:62px; line-height:1; filter:drop-shadow(0 4px 6px rgba(150,110,20,.35)); }
+.copa-campeon small{ font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#B33B22; font-size:13px; }
+.copa-campeon h3{ margin:2px 0 6px; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-style:italic; text-transform:uppercase; font-size:40px; line-height:.95; color:#161310; }
+.copa-chip-eq{ display:inline-flex; align-items:center; gap:6px; font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:.5px; padding:1px 8px; border-radius:3px; font-size:15px; border:1px solid rgba(0,0,0,.25); white-space:nowrap; }
+.copa-plantel{ display:flex; flex-wrap:wrap; gap:6px 10px; }
+.copa-plantel span{ display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:14px; }
+.copa-premios{ display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:10px; margin-bottom:16px; }
+.copa-premio{ border:2px solid #161310; padding:10px 12px; background:#fff; }
+.copa-premio .pi{ font-size:28px; }
+.copa-premio b{ display:block; font-family:'Barlow Condensed',sans-serif; font-weight:800; text-transform:uppercase; font-size:17px; margin-top:2px; }
+.copa-premio span{ font-size:14px; color:#3b352b; }
+.copa-datos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:8px; }
+.copa-dato{ background:#F2EDE0; padding:10px 12px; border-left:4px solid #B33B22; }
+.copa-dato small{ display:block; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; color:#B33B22; font-size:12px; }
+.copa-dato b{ display:block; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px; line-height:1.05; color:#161310; }
+.copa-dato span{ font-size:13px; color:#57503F; }
+.copa-tabla-wrap{ overflow-x:auto; }
+.copa-tabla{ width:100%; border-collapse:collapse; font-size:15px; min-width:520px; }
+.copa-tabla th{ background:#161310; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:700; letter-spacing:1px; text-transform:uppercase; font-size:13px; padding:8px 6px; text-align:center; }
+.copa-tabla th:nth-child(2){ text-align:left; }
+.copa-tabla td{ padding:9px 6px; text-align:center; border-bottom:1px solid #e6e0d2; color:#161310; font-variant-numeric:tabular-nums; }
+.copa-tabla td:nth-child(2){ text-align:left; }
+.copa-tabla tr.campeon td{ background:#FBF4DC; font-weight:700; }
+.copa-tabla td.pts{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:22px; }
+.copa-nota{ font-size:12.5px; color:#7a705e; margin:8px 0 0; }
+.copa-partido{ display:grid; grid-template-columns:44px 1fr auto; gap:6px 12px; align-items:center; padding:10px 0; border-bottom:1px solid #e6e0d2; }
+.copa-partido-num{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; color:#B33B22; text-align:center; }
+.copa-marcador{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.copa-marcador .res{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:24px; color:#161310; min-width:52px; text-align:center; }
+.copa-partido .gana{ outline:2px solid #D4AF37; outline-offset:1px; }
+.copa-partido-dur{ font-family:'Barlow Condensed',sans-serif; font-weight:700; font-size:16px; color:#57503F; text-align:right; white-space:nowrap; }
+.copa-partido-goles{ grid-column:2 / 4; font-size:13.5px; color:#3b352b; }
+.copa-tag{ display:inline-block; font-family:'Barlow Condensed',sans-serif; font-weight:800; letter-spacing:1px; text-transform:uppercase; font-size:12px; padding:1px 7px; border-radius:3px; }
+.copa-tag.pen{ background:#D4AF37; color:#161310; }
+.copa-tag.susp{ background:#8a8170; color:#fff; }
+.copa-gol-fila{ display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid #e6e0d2; }
+.copa-gol-pos{ width:26px; text-align:center; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; color:#161310; }
+.copa-gol-nombre{ flex:1 1 auto; min-width:0; font-weight:700; font-size:15.5px; color:#161310; display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.copa-gol-n{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:26px; color:#161310; min-width:34px; text-align:right; }
+.copa-gol-fila.lider{ background:#FBF4DC; }
+.copa-equipos{ display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); border:3px solid #161310; }
+.copa-equipo{ border-right:3px solid #161310; min-width:0; }
+.copa-equipo:last-child{ border-right:0; }
+.copa-equipo-cab span:last-child{ white-space:nowrap; margin-left:8px; }
+.copa-equipo-cab{ padding:8px 12px; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-style:italic; text-transform:uppercase; font-size:22px; display:flex; justify-content:space-between; align-items:center; }
+.copa-equipo ul{ list-style:none; margin:0; padding:4px 12px 8px; }
+.copa-equipo li{ display:flex; align-items:center; gap:8px; padding:6px 0; border-bottom:1px solid #eee; font-weight:700; font-size:14.5px; color:#161310; }
+.copa-equipo li:last-child{ border-bottom:0; }
+.copa-equipo li em{ margin-left:auto; font-style:normal; font-family:'Barlow Condensed',sans-serif; font-weight:700; color:#57503F; }
+.copa-nuevo{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:11px; letter-spacing:1px; background:#B33B22; color:#fff; padding:0 5px; border-radius:3px; }
+.copa-vacio{ text-align:center; padding:28px 12px; color:#7a705e; border:2px dashed #d8cfb8; font-size:15px; }
+.copa-video{ display:block; position:relative; border:3px solid #161310; }
+.copa-video img{ display:block; width:100%; }
+.copa-video span{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); background:#B33B22; color:#fff; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:20px; padding:10px 18px; border-radius:4px; }
+.copa-galeria{ display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:8px; }
+.copa-galeria figure{ margin:0; }
+.copa-galeria img{ width:100%; aspect-ratio:1; object-fit:cover; display:block; border:2px solid #161310; cursor:zoom-in; }
+.copa-galeria figcaption{ font-size:12px; color:#57503F; margin-top:3px; }
+/* recuadro en el perfil del jugador */
+.jp-copa{ margin:16px 0; border:2px solid #161310; border-radius:6px; overflow:hidden; background:#fff; color:#161310; }
+.jp-copa-cab{ display:flex; justify-content:space-between; align-items:center; gap:8px; background:#161310; color:#D4AF37; padding:7px 12px; font-family:'Barlow Condensed',sans-serif; font-weight:800; font-style:italic; font-size:19px; letter-spacing:.5px; }
+.jp-copa-cab small{ font-style:normal; font-weight:600; font-size:12px; letter-spacing:1px; color:#bdb5a3; text-transform:uppercase; }
+.jp-copa-fila{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; padding:9px 12px; border-bottom:1px solid #eee; font-size:14.5px; }
+.jp-copa-fila:last-child{ border-bottom:0; }
+.jp-copa-fila b{ font-family:'Barlow Condensed',sans-serif; font-weight:800; font-size:17px; }
+.jp-copa-insignias{ margin-left:auto; display:flex; gap:6px; }
+@media (max-width:600px){
+  .copa-cuerpo{ padding:14px; }
+  .copa-campeon{ grid-template-columns:1fr; text-align:center; }
+  .copa-campeon .copa-plantel{ justify-content:center; }
+  .copa-campeon h3{ font-size:32px; }
+  .copa-equipo{ border-right:0; border-bottom:3px solid #161310; }
+  .copa-equipo:last-child{ border-bottom:0; }
+  .copa-banner-txt b{ font-size:21px; }
+}
 /* formulario de grillo */
 .com-form{ background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:20px; }
 .com-form h3{ margin:0 0 10px; font-family:'Special Elite',Georgia,serif; font-weight:400; color:var(--red); font-size:18px; }
@@ -3059,6 +3157,11 @@ body.tema-oscuro #panel-album{ --hoja:#2a231b; --hoja-dorso:#231d16; --hoja-bord
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
       <input type="text" id="stats-search" placeholder="Buscar jugador…">
     </div>
+    <button type="button" class="copa-banner" id="copa-abrir">
+      <span class="copa-banner-ico">🏆</span>
+      <span class="copa-banner-txt"><b>COPA GRILLO</b><small>Torneos especiales: reglas, tabla, partidos, goleadores, equipos y fotos. No suma a las estadísticas de la liga.</small></span>
+      <span class="copa-banner-ir">Ver ›</span>
+    </button>
     <div class="pj-filtro" id="stats-minpj" role="group" aria-label="Mínimo de partidos jugados"></div>
     <div class="table-wrap">
       <table id="stats-table">
@@ -3094,6 +3197,12 @@ body.tema-oscuro #panel-album{ --hoja:#2a231b; --hoja-dorso:#231d16; --hoja-bord
         no se lo lleve alguien que jugó muy pocas veces y le fue bien de casualidad.
       </div>
     </div>
+  </section>
+
+  <!-- COPA GRILLO (torneos especiales; datos propios, no tocan ninguna estadística de la liga) -->
+  <section id="panel-copa" class="panel">
+    <button type="button" class="rps-volver" id="copa-volver">← Volver a Estadísticas</button>
+    <div id="copa-contenido"><div class="cz-online-esperando">Cargando la Copa Grillo…</div></div>
   </section>
 
   <!-- RANKINGS -->
@@ -19843,6 +19952,242 @@ async function comPlacaCompartir(d, meta, formato, boton){
   finally{ boton.disabled = false; boton.textContent = original; }
 }
 
+/* ---------- COPA GRILLO (torneos especiales) ----------
+   Datos en tablas propias (copa_*). NADA de esto entra en DATA ni en ninguna estadística/tabla de la liga. */
+let COPA = null;           // { ediciones:[...] } ya armado
+let copaCargando = null;
+let copaEdicionSel = null, copaSubtab = 'resumen';
+function copaFmtDur(seg){ if(seg == null) return '—'; const m = Math.floor(seg / 60), s = seg % 60; return `${m}:${String(s).padStart(2, '0')}`; }
+function copaChip(eq){ return `<span class="copa-chip-eq" style="background:${comEsc(eq.color)}; color:${comEsc(eq.color_texto)};">${comEsc(eq.nombre)}</span>`; }
+function copaCargar(){
+  if(COPA) return Promise.resolve(COPA);
+  if(copaCargando) return copaCargando;
+  copaCargando = (async ()=>{
+    const q = t => sbClient.from(t).select('*');
+    const [ed, eq, ju, pa, go, fo] = await Promise.all([q('copa_ediciones'), q('copa_equipos'), q('copa_jugadores'), q('copa_partidos'), q('copa_goles'), q('copa_fotos')]);
+    if(ed.error) throw ed.error;
+    const ediciones = (ed.data || []).sort((a, b) => b.numero - a.numero).map(e => {
+      const equipos = (eq.data || []).filter(x => x.edicion_id === e.id).sort((a, b) => a.orden - b.orden);
+      const eqPorId = Object.fromEntries(equipos.map(x => [x.id, x]));
+      const jugadores = (ju.data || []).filter(x => x.edicion_id === e.id);
+      const juPorId = Object.fromEntries(jugadores.map(x => [x.id, x]));
+      const partidos = (pa.data || []).filter(x => x.edicion_id === e.id).sort((a, b) => a.numero - b.numero).map(p => {
+        const goles = (go.data || []).filter(g => g.partido_id === p.id).sort((a, b) => a.orden - b.orden)
+          .map(g => Object.assign({}, g, { jugador: juPorId[g.copa_jugador_id] }));
+        return Object.assign({}, p, { a: eqPorId[p.equipo_a_id], b: eqPorId[p.equipo_b_id], ganador: eqPorId[p.ganador_equipo_id] || null, goles });
+      });
+      const fotos = ((fo && fo.data) || []).filter(x => x.edicion_id === e.id).sort((a, b) => a.orden - b.orden);
+      return copaCalcular(Object.assign({}, e, { equipos, jugadores, partidos, fotos }));
+    });
+    COPA = { ediciones };
+    return COPA;
+  })();
+  copaCargando.catch(()=>{ copaCargando = null; });
+  return copaCargando;
+}
+// tabla de posiciones, goleadores y datos curiosos de una edición
+function copaCalcular(ed){
+  const t = {};
+  ed.equipos.forEach(e => { t[e.id] = { eq:e, pj:0, pg:0, pgp:0, pp:0, gf:0, gc:0, pts:0, racha:0, mejorRacha:0 }; });
+  ed.partidos.forEach(p => {
+    if(p.estado !== 'jugado') return;
+    const A = t[p.equipo_a_id], B = t[p.equipo_b_id];
+    if(!A || !B) return;
+    A.pj++; B.pj++;
+    A.gf += p.goles_a; A.gc += p.goles_b; B.gf += p.goles_b; B.gc += p.goles_a;
+    const G = t[p.ganador_equipo_id], P = G === A ? B : A;
+    if(G){
+      if(p.por_penales){ G.pgp++; G.pts += 1; } else { G.pg++; G.pts += 2; }
+      P.pp++;
+      G.racha++; G.mejorRacha = Math.max(G.mejorRacha, G.racha); P.racha = 0;
+    }
+  });
+  const tabla = Object.values(t).sort((a, b) => b.pts - a.pts || (b.gf - b.gc) - (a.gf - a.gc) || b.gf - a.gf);
+  const campeon = tabla.length && tabla[0].pj ? tabla[0].eq : null;
+  // goleadores (los penales de la definición no cuentan)
+  const cuenta = {};
+  ed.partidos.forEach(p => p.goles.forEach(g => {
+    if(g.es_penal_definicion || !g.convertido || !g.jugador) return;
+    const k = g.jugador.id;
+    cuenta[k] = cuenta[k] || { jugador:g.jugador, goles:0, partidos:new Set(), maxPartido:0, porPartido:{} };
+    cuenta[k].goles++; cuenta[k].partidos.add(p.numero);
+    cuenta[k].porPartido[p.numero] = (cuenta[k].porPartido[p.numero] || 0) + 1;
+    cuenta[k].maxPartido = Math.max(cuenta[k].maxPartido, cuenta[k].porPartido[p.numero]);
+  }));
+  const goleadores = Object.values(cuenta).sort((a, b) => b.goles - a.goles || a.jugador.nombre.localeCompare(b.jugador.nombre));
+  const golesDe = {}; goleadores.forEach(g => { golesDe[g.jugador.id] = g.goles; });
+  const jugados = ed.partidos.filter(p => p.estado === 'jugado');
+  const conDur = jugados.filter(p => p.duracion_seg != null);
+  const masCorto = conDur.slice().sort((a, b) => a.duracion_seg - b.duracion_seg)[0] || null;
+  const totalGoles = jugados.reduce((s, p) => s + p.goles_a + p.goles_b, 0);
+  const minutos = conDur.reduce((s, p) => s + p.duracion_seg, 0);
+  const masGoleador = tabla.slice().sort((a, b) => b.gf - a.gf)[0] || null;
+  const vallaMenos = tabla.slice().sort((a, b) => (a.gc / Math.max(1, a.pj)) - (b.gc / Math.max(1, b.pj)))[0] || null;
+  const mejorRacha = tabla.slice().sort((a, b) => b.mejorRacha - a.mejorRacha)[0] || null;
+  const tope = goleadores[0] ? goleadores.filter(g => g.goles === goleadores[0].goles) : [];
+  return Object.assign(ed, { tabla, campeon, goleadores, golesDe, tope, datos:{ masCorto, totalGoles, minutos, jugados:jugados.length, masGoleador, vallaMenos, mejorRacha } });
+}
+function copaFotoMini(nombre){ return comFotoJugador(nombre); }
+function copaHeroHtml(ed){
+  const fechaTxt = ed.fecha ? new Date(ed.fecha + 'T12:00:00').toLocaleDateString('es-AR', { weekday:'long', day:'numeric', month:'long', year:'numeric' }) : '';
+  const ficha = [['Fecha', fechaTxt ? fechaTxt.charAt(0).toUpperCase() + fechaTxt.slice(1) : ''],
+    ['Horario', ed.horario], ['Lugar', ed.lugar], ['Partidos', ed.partidos.length ? `${ed.datos.jugados} jugados` : '']].filter(x => x[1]);
+  return `
+    <div class="com-cinta"><span>Grilloliga Argentina</span><b>Copa Grillo · Edición ${ed.numero}</b><span>${ed.fecha ? comEsc(new Date(ed.fecha + 'T12:00:00').getFullYear()) : ''}</span></div>
+    <header class="com-hero">
+      <span class="com-doc-tipo">🏆 Copa Grillo</span>
+      <h3 class="com-doc-titulo">${comEsc(ed.nombre)}</h3>
+      <p class="com-doc-bajada">${ed.campeon ? `Campeón: ${comEsc(ed.campeon.nombre)}` : 'Torneo especial'}${ed.tope.length ? ` · Goleador: ${ed.tope.map(g => comEsc(g.jugador.nombre)).join(' y ')} (${ed.tope[0].goles})` : ''}. No suma a las estadísticas de la liga.</p>
+    </header>
+    ${ficha.length ? `<div class="com-ficha">${ficha.map(([k, v]) => `<div class="com-ficha-item"><small>${k}</small><span>${comEsc(v)}</span></div>`).join('')}</div>` : ''}`;
+}
+const COPA_SUBTABS = [['resumen','Resumen'],['tabla','Tabla'],['partidos','Partidos'],['goleadores','Goleadores'],['equipos','Equipos'],['reglamento','Reglamento'],['video','Video'],['galeria','Galería']];
+function copaSeccionHtml(ed, sub){
+  const eqPorId = Object.fromEntries(ed.equipos.map(e => [e.id, e]));
+  if(sub === 'resumen'){
+    const camp = ed.campeon;
+    const plantel = camp ? ed.jugadores.filter(j => j.equipo_id === camp.id) : [];
+    const otros = ed.equipos.filter(e => !camp || e.id !== camp.id);
+    const fotoCat = c => ed.fotos.find(f => f.categoria === c);
+    const d = ed.datos;
+    const premio = (ico, tit, txt, cat) => { const f = fotoCat(cat); return `<div class="copa-premio"><div class="pi">${ico}</div><b>${tit}</b><span>${txt}</span>${f ? `<img src="${comEsc(f.url)}" alt="" style="width:100%; margin-top:8px; border:2px solid #161310;">` : ''}</div>`; };
+    return `
+      ${camp ? `<div class="copa-campeon"><div class="copa-campeon-copa">🏆</div><div>
+        <small>Campeón · ${ed.tabla[0].pts} puntos</small>
+        <h3>Equipo ${comEsc(camp.nombre)}</h3>
+        <div class="copa-plantel">${plantel.map(j => `<span>${copaFotoMini(j.nombre)}${comEsc(j.nombre)}</span>`).join('')}</div>
+      </div></div>` : ''}
+      <div class="copa-h">Premios</div>
+      <div class="copa-premios">
+        ${premio('🏆', 'Trofeo', camp ? `Equipo ${comEsc(camp.nombre)}, campeón` : 'A definir', 'trofeo')}
+        ${premio('🏅', 'Medallas', otros.length ? otros.map(e => 'Equipo ' + comEsc(e.nombre)).join(' y ') : 'A definir', 'medallas')}
+        ${premio('🩳', 'Short al goleador', ed.tope.length ? `${ed.tope.map(g => comEsc(g.jugador.nombre)).join(' y ')}, con ${ed.tope[0].goles} goles` : 'A definir', 'goleador')}
+      </div>
+      <div class="copa-h">Datos curiosos</div>
+      <div class="copa-datos">
+        <div class="copa-dato"><small>Goles en la noche</small><b>${d.totalGoles}</b><span>en ${d.jugados} partidos · ${(d.totalGoles / Math.max(1, d.jugados)).toFixed(1)} por partido</span></div>
+        ${d.masCorto ? `<div class="copa-dato"><small>Partido más corto</small><b>${copaFmtDur(d.masCorto.duracion_seg)}</b><span>Partido ${d.masCorto.numero}: ${comEsc(d.masCorto.a.nombre)} ${d.masCorto.goles_a}-${d.masCorto.goles_b} ${comEsc(d.masCorto.b.nombre)}</span></div>` : ''}
+        ${d.mejorRacha && d.mejorRacha.mejorRacha > 1 ? `<div class="copa-dato"><small>Mejor racha</small><b>${d.mejorRacha.mejorRacha} seguidos</b><span>Equipo ${comEsc(d.mejorRacha.eq.nombre)} sin bajarse de la cancha</span></div>` : ''}
+        ${d.masGoleador ? `<div class="copa-dato"><small>Equipo más goleador</small><b>${d.masGoleador.gf} goles</b><span>Equipo ${comEsc(d.masGoleador.eq.nombre)}</span></div>` : ''}
+        ${d.vallaMenos ? `<div class="copa-dato"><small>Valla menos vencida</small><b>${(d.vallaMenos.gc / Math.max(1, d.vallaMenos.pj)).toFixed(2)}</b><span>goles recibidos por partido · Equipo ${comEsc(d.vallaMenos.eq.nombre)}</span></div>` : ''}
+        ${d.minutos ? `<div class="copa-dato"><small>Minutos de fútbol</small><b>${Math.round(d.minutos / 60)}'</b><span>sumando todos los partidos</span></div>` : ''}
+        ${ed.goleadores.length && ed.goleadores.slice().sort((a, b) => b.maxPartido - a.maxPartido)[0].maxPartido > 1 ? (()=>{ const g = ed.goleadores.slice().sort((a, b) => b.maxPartido - a.maxPartido)[0]; return `<div class="copa-dato"><small>Más goles en un partido</small><b>${g.maxPartido} goles</b><span>${comEsc(g.jugador.nombre)}</span></div>`; })() : ''}
+        ${ed.jugadores.filter(j => !j.jugador_id).length ? `<div class="copa-dato"><small>Debut en la Grillo</small><b>${ed.jugadores.filter(j => !j.jugador_id).map(j => comEsc(j.nombre)).join(', ')}</b><span>primera vez con nosotros</span></div>` : ''}
+      </div>`;
+  }
+  if(sub === 'tabla'){
+    return `<div class="copa-h">Tabla de posiciones</div>
+      <div class="copa-tabla-wrap"><table class="copa-tabla">
+        <thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>G pen.</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>Pts</th></tr></thead>
+        <tbody>${ed.tabla.map((r, i) => `<tr class="${i === 0 && ed.campeon ? 'campeon' : ''}"><td>${i === 0 && ed.campeon ? '🏆' : i + 1}</td><td>${copaChip(r.eq)}</td><td>${r.pj}</td><td>${r.pg}</td><td>${r.pgp}</td><td>${r.pp}</td><td>${r.gf}</td><td>${r.gc}</td><td>${r.gf - r.gc > 0 ? '+' : ''}${r.gf - r.gc}</td><td class="pts">${r.pts}</td></tr>`).join('')}</tbody>
+      </table></div>
+      <p class="copa-nota">Partido ganado: 2 pts · Ganado por penales: 1 pt · Los partidos suspendidos no suman. Desempate: diferencia de gol y goles a favor.</p>`;
+  }
+  if(sub === 'partidos'){
+    return `<div class="copa-h">Partidos <small>${ed.partidos.length} en total</small></div>
+      ${ed.partidos.map(p => {
+        const goles = p.goles.filter(g => !g.es_penal_definicion);
+        const penales = p.goles.filter(g => g.es_penal_definicion);
+        const nombreGol = g => comEsc(g.jugador ? g.jugador.nombre : '?');
+        return `<div class="copa-partido">
+          <div class="copa-partido-num">${p.numero}</div>
+          <div class="copa-marcador">
+            <span class="${p.ganador && p.ganador.id === p.a.id ? 'gana' : ''}">${copaChip(p.a)}</span>
+            <span class="res">${p.goles_a} - ${p.goles_b}</span>
+            <span class="${p.ganador && p.ganador.id === p.b.id ? 'gana' : ''}">${copaChip(p.b)}</span>
+            ${p.por_penales ? '<span class="copa-tag pen">Por penales</span>' : ''}${p.estado === 'suspendido' ? '<span class="copa-tag susp">Suspendido</span>' : ''}
+          </div>
+          <div class="copa-partido-dur">⏱ ${copaFmtDur(p.duracion_seg)}</div>
+          <div class="copa-partido-goles">${goles.length ? '⚽ ' + goles.map(nombreGol).join(' · ') : (p.estado === 'suspendido' ? '' : 'Sin goles')}
+            ${penales.length ? `<br>🥅 Penales: ${penales.map(g => `${nombreGol(g)} ${g.convertido ? '✅' : '❌'}`).join(' · ')}` : ''}
+            ${p.nota && !penales.length ? `<br><i>${comEsc(p.nota)}</i>` : (p.estado === 'suspendido' && p.nota ? `<i>${comEsc(p.nota)}</i>` : '')}</div>
+        </div>`;
+      }).join('')}
+      <p class="copa-nota">El equipo con borde dorado es el que ganó y se quedó en cancha.</p>`;
+  }
+  if(sub === 'goleadores'){
+    if(!ed.goleadores.length) return '<div class="copa-vacio">Todavía no hay goles cargados.</div>';
+    let pos = 0, ant = null;
+    return `<div class="copa-h">Goleadores <small>los penales de la definición no cuentan</small></div>
+      ${ed.goleadores.map((g, i) => { if(g.goles !== ant){ pos = i + 1; ant = g.goles; } const eq = eqPorId[g.jugador.equipo_id];
+        return `<div class="copa-gol-fila ${g.goles === ed.goleadores[0].goles ? 'lider' : ''}"><div class="copa-gol-pos">${pos === 1 ? '🩳' : pos}</div>
+          <div class="copa-gol-nombre">${copaFotoMini(g.jugador.nombre)}${comEsc(g.jugador.nombre)} ${eq ? copaChip(eq) : ''}</div><div class="copa-gol-n">${g.goles}</div></div>`; }).join('')}`;
+  }
+  if(sub === 'equipos'){
+    return `<div class="copa-h">Equipos</div><div class="copa-equipos">${ed.equipos.map(e => {
+      const fila = ed.tabla.find(r => r.eq.id === e.id);
+      return `<div class="copa-equipo"><div class="copa-equipo-cab" style="background:${comEsc(e.color)}; color:${comEsc(e.color_texto)};"><span>${ed.campeon && ed.campeon.id === e.id ? '🏆 ' : ''}Equipo ${comEsc(e.nombre)}</span><span>${fila ? fila.pts + ' pts' : ''}</span></div>
+        <ul>${ed.jugadores.filter(j => j.equipo_id === e.id).sort((a, b) => (ed.golesDe[b.id] || 0) - (ed.golesDe[a.id] || 0) || a.nombre.localeCompare(b.nombre)).map(j =>
+          `<li>${copaFotoMini(j.nombre)}${comEsc(j.nombre)}${!j.jugador_id ? ' <span class="copa-nuevo">NUEVO</span>' : ''}<em>${ed.golesDe[j.id] ? '⚽ ' + ed.golesDe[j.id] : ''}</em></li>`).join('')}</ul></div>`;
+    }).join('')}</div>`;
+  }
+  if(sub === 'reglamento'){
+    return `<div class="copa-h">Reglamento</div>${ed.reglamento ? `<div class="com-texto" style="padding:0;">${comCuerpoHtml(ed.reglamento)}</div>` : '<div class="copa-vacio">Sin reglamento cargado.</div>'}
+      ${ed.precio ? `<p class="copa-nota">💵 Cancha: ${comEsc(ed.precio)}</p>` : ''}`;
+  }
+  if(sub === 'video'){
+    const m = String(ed.video_url || '').match(/(?:youtu\.be\/|v=|shorts\/)([\w-]{11})/);
+    return `<div class="copa-h">Video</div>${m ? `<a class="copa-video" href="${comEsc(ed.video_url)}" target="_blank" rel="noopener"><img src="https://img.youtube.com/vi/${m[1]}/hqdefault.jpg" alt="Video de la Copa"><span>▶ Ver en YouTube</span></a>`
+      : '<div class="copa-vacio">🎬 El video de la Copa se sube muy pronto.</div>'}`;
+  }
+  if(sub === 'galeria'){
+    return `<div class="copa-h">Galería</div>${ed.fotos.length ? `<div class="copa-galeria">${ed.fotos.map(f => `<figure><img src="${comEsc(f.url)}" alt="${comEsc(f.epigrafe || 'Foto de la Copa')}" loading="lazy" data-copa-foto="${comEsc(f.url)}">${f.epigrafe ? `<figcaption>${comEsc(f.epigrafe)}</figcaption>` : ''}</figure>`).join('')}</div>`
+      : '<div class="copa-vacio">📸 Las fotos de la noche se suben muy pronto.</div>'}`;
+  }
+  return '';
+}
+function copaRender(){
+  const cont = document.getElementById('copa-contenido');
+  if(!COPA || !COPA.ediciones.length){ cont.innerHTML = '<div class="copa-vacio">Todavía no se jugó ninguna Copa Grillo.</div>'; return; }
+  const ed = COPA.ediciones.find(e => e.id === copaEdicionSel) || COPA.ediciones[0];
+  copaEdicionSel = ed.id;
+  cont.innerHTML = `
+    ${COPA.ediciones.length > 1 ? `<div class="copa-ediciones">${COPA.ediciones.map(e => `<button type="button" data-copa-ed="${e.id}" class="${e.id === ed.id ? 'activo' : ''}">Edición ${e.numero}</button>`).join('')}</div>` : ''}
+    <article class="com-doc">
+      ${copaHeroHtml(ed)}
+      <nav class="copa-subtabs" role="tablist">${COPA_SUBTABS.map(([k, l]) => `<button type="button" role="tab" data-copa-sub="${k}" class="${k === copaSubtab ? 'activo' : ''}" aria-selected="${k === copaSubtab}">${l}</button>`).join('')}</nav>
+      <div class="copa-cuerpo">${copaSeccionHtml(ed, copaSubtab)}</div>
+      <footer class="com-doc-pie"><span>La Organización · <b>Grillo Liga</b></span><span>No suma a las estadísticas de la liga</span></footer>
+    </article>`;
+  cont.querySelectorAll('[data-copa-ed]').forEach(b => b.addEventListener('click', ()=>{ copaEdicionSel = Number(b.dataset.copaEd); copaSubtab = 'resumen'; copaRender(); }));
+  cont.querySelectorAll('[data-copa-sub]').forEach(b => b.addEventListener('click', ()=>{ copaSubtab = b.dataset.copaSub; copaRender(); b.scrollIntoView && document.querySelector(`[data-copa-sub="${copaSubtab}"]`)?.scrollIntoView({ inline:'center', block:'nearest' }); }));
+  cont.querySelectorAll('[data-copa-foto]').forEach(img => img.addEventListener('click', ()=> window.open(img.dataset.copaFoto, '_blank', 'noopener')));
+}
+async function copaAbrir(){
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-copa').classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+  history.pushState({ appNav:true }, '', location.pathname + location.search);
+  try{ await copaCargar(); copaRender(); }
+  catch(e){ document.getElementById('copa-contenido').innerHTML = '<div class="copa-vacio">No se pudo cargar la Copa Grillo. Probá de nuevo en un rato.</div>'; }
+}
+document.getElementById('copa-abrir').addEventListener('click', copaAbrir);
+document.getElementById('copa-volver').addEventListener('click', ()=>{
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('panel-estadisticas').classList.add('active');
+  window.scrollTo({ top:0, behavior:'smooth' });
+});
+// recuadro "Copa Grillo" en el perfil del jugador (aparte de sus estadísticas de liga)
+function copaPerfilHtml(nombre){
+  if(!COPA) return '';
+  const filas = [];
+  COPA.ediciones.forEach(ed => {
+    const j = ed.jugadores.find(x => x.nombre === nombre);
+    if(!j) return;
+    const eq = ed.equipos.find(e => e.id === j.equipo_id);
+    const fila = ed.tabla.find(r => r.eq.id === j.equipo_id);
+    const goles = ed.golesDe[j.id] || 0;
+    const campeon = ed.campeon && ed.campeon.id === j.equipo_id;
+    const goleador = ed.tope.some(g => g.jugador.id === j.id);
+    filas.push(`<div class="jp-copa-fila"><b>Edición ${ed.numero}</b> ${eq ? copaChip(eq) : ''}<span>${fila ? fila.pj + ' partidos del equipo' : ''} · ⚽ ${goles}</span>
+      <span class="jp-copa-insignias">${campeon ? '<span class="copa-tag pen">🏆 Campeón</span>' : ''}${goleador ? '<span class="copa-tag pen">🩳 Goleador</span>' : ''}</span></div>`);
+  });
+  if(!filas.length) return '';
+  return `<div class="jp-copa"><div class="jp-copa-cab">🏆 Copa Grillo <small>No suma a sus estadísticas de liga</small></div>${filas.join('')}</div>`;
+}
+// se precarga para el recuadro del perfil; si el perfil ya estaba abierto, se vuelve a dibujar con la Copa
+copaCargar().then(()=>{ if(document.getElementById('panel-jugadores')?.classList.contains('active') && typeof renderJugadorProfile === 'function') renderJugadorProfile(); }).catch(()=>{});
+
 renderMatchChips();
 renderScoreboard();
 cargarComunicados();
@@ -20552,6 +20897,7 @@ function renderJugadorProfile(){
     </div>
     ${jpGraficoRendimiento(matches)}
     ${jpBloqueRachasYFrecuentes(activeJugador, matches)}
+    ${typeof copaPerfilHtml === 'function' ? copaPerfilHtml(activeJugador) : ''}
     <div class="jp-matches-title">Partidos jugados (${matches.length})</div>
     <div class="jp-match-list">
       ${(() => {
