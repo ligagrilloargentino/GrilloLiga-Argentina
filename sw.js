@@ -13,6 +13,9 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
+  // Solo se ocupa de abrir la página. Los datos (Supabase), las fotos y las fuentes van directo
+  // a internet sin pasar por acá: así no se les responde con una página HTML si falla la conexión.
+  if (event.request.mode !== 'navigate') return;
   // Siempre va a buscar a la red primero. Si no hay conexión, avisa que no hay internet
   // (no se pidió que la app funcione sin conexión, así que no se guarda nada en caché).
   event.respondWith(

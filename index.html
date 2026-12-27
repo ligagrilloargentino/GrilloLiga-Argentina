@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Grillo Liga Argentina — Torneo amateur de fútbol 2026</title>
 <meta name="description" content="Grillo Liga Argentina: estadísticas, rankings y resultados del torneo amateur de fútbol Los Pibes 2026. Goleadores, asistencias, historial de jugadores y mucho más.">
 <meta name="robots" content="index, follow">
@@ -503,7 +503,7 @@ body.cz-pantalla-completa #nav-inferior{ display:none !important; }
   font-family:'Alegreya Sans',sans-serif; font-size:13px;
 }
 .sim-buscador button{
-  padding:0 14px; border-radius:20px; border:1px solid var(--line-strong);
+  padding:0 14px; min-height:40px; border-radius:20px; border:1px solid var(--line-strong);
   background:var(--card2); color:var(--text); font-weight:700; font-family:'Alegreya Sans',sans-serif;
   cursor:pointer; font-size:12px;
 }
@@ -2230,7 +2230,8 @@ body.cg-teclado-on #cg-pista-btn, body.cg-teclado-on #cg-saltar-btn{ display:non
 .cal-grilla{ display:grid; grid-template-columns:repeat(7, minmax(0,1fr)); border:3px solid #161310; background:#161310; gap:2px; border-radius:4px; overflow:hidden; }
 .cal-dsem{ background:#161310; color:#D4AF37; text-align:center; font-family:'Barlow Condensed',sans-serif; font-weight:800; letter-spacing:1px; font-size:13px; padding:6px 0; text-transform:uppercase; }
 .cal-dia{ position:relative; min-height:86px; background:var(--card); padding:5px 6px; display:flex; flex-direction:column; gap:3px; text-align:left; border:0; font:inherit; color:var(--text); cursor:default; }
-.cal-dia.otro{ background:var(--card2); opacity:.45; }
+.cal-dia.otro{ background:var(--bg); color:var(--text-dimmer); }
+.cal-dia.otro .cal-num{ opacity:.55; }
 .cal-dia.con-evento{ cursor:pointer; }
 .cal-dia.con-evento:hover{ filter:brightness(.97); }
 .cal-dia.hoy{ box-shadow:inset 0 0 0 3px #B33B22; }
@@ -2894,6 +2895,81 @@ body.tema-oscuro #panel-album{ --hoja:#2a231b; --hoja-dorso:#231d16; --hoja-bord
 .notif-push{ margin:4px 0 10px; padding-bottom:10px; border-bottom:1px solid var(--line); }
 .notif-push .cg-opcion{ width:100%; }
 .notif-push small{ display:block; margin-top:5px; font-size:11.5px; color:var(--text-dimmer); line-height:1.35; }
+
+/* =====================================================================
+   CELULAR — ajustes de comodidad (diciembre 2026)
+   ===================================================================== */
+/* barra de abajo: panelcito de grupos */
+#nav-hoja-overlay{ display:none; position:fixed; inset:0; z-index:190; background:rgba(20,14,8,.45); }
+#nav-hoja-overlay.abierta{ display:block; }
+#nav-hoja{ position:fixed; left:0; right:0; bottom:0; z-index:195; background:var(--card); border-radius:18px 18px 0 0;
+  box-shadow:0 -8px 28px rgba(0,0,0,.25); padding:8px 14px calc(78px + env(safe-area-inset-bottom, 0px));
+  transform:translateY(105%); transition:transform .25s cubic-bezier(.2,.8,.2,1); visibility:hidden; }
+#nav-hoja.abierta{ transform:translateY(0); visibility:visible; }
+.nav-hoja-asa{ width:40px; height:4px; border-radius:2px; background:var(--line-strong); margin:2px auto 10px; }
+.nav-hoja-titulo{ font-family:'Barlow Condensed','Alegreya Sans',sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:1.5px; font-size:15px; color:var(--red); margin:0 4px 6px; }
+.nav-hoja-item{ display:flex; align-items:center; gap:12px; width:100%; min-height:50px; padding:8px 10px; margin:0; border:0; border-bottom:1px solid var(--line);
+  background:none; color:var(--text); font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:16px; text-align:left; cursor:pointer; border-radius:8px; }
+.nav-hoja-item:last-child{ border-bottom:0; }
+.nav-hoja-item.activo{ color:var(--red); background:var(--card2); }
+.nav-hoja-item .nhi-ico{ font-size:20px; width:28px; text-align:center; flex:0 0 auto; }
+.nav-hoja-item .nhi-ir{ margin-left:auto; color:var(--text-dimmer); font-size:20px; }
+@media (min-width:701px){ #nav-hoja, #nav-hoja-overlay{ display:none !important; } }
+@media (max-width:400px){ header.top .brand .badge{ display:none; } #usuario-actual-nombre{ max-width:66px; } }
+@media (prefers-reduced-motion: reduce){ #nav-hoja{ transition:none; } }
+.umm-cerrar-movil{ display:none; }
+/* zona segura del iPhone con la app instalada */
+header.top{ padding-top:env(safe-area-inset-top, 0px); }
+.drawer-menu{ padding-top:calc(10px + env(safe-area-inset-top, 0px)) !important; }
+@media (max-width:600px){
+  /* encabezado compacto: menú, nombre e íconos en una sola fila */
+  header.top .top-inner{ display:flex; align-items:center; gap:10px; padding:7px 12px 7px !important; min-height:54px; box-sizing:border-box; }
+  header.top .menu-hamburguesa-btn{ order:1; flex:0 0 auto; margin:0; width:42px; height:42px; padding:0; justify-content:center; border-radius:50%; font-size:0; gap:0; }
+  header.top .brand{ order:2; flex:1 1 auto; min-width:0; margin:0; gap:8px; align-items:center; }
+  header.top .brand .badge{ font-size:10.5px; padding:2px 6px; flex:0 0 auto; }
+  header.top .brand h1{ font-size:15px; line-height:1.05; }
+  header.top .brand h1 span{ display:block; }
+  header.top .brand{ overflow:hidden; }
+  header.top .brand h1{ min-width:0; overflow:hidden; white-space:nowrap; }
+  header.top .subtitle{ display:none; }
+  header.top .usuario-sesion-info{ position:static !important; order:3; flex:0 0 auto; gap:12px !important; }
+  #cerrar-sesion-btn{ display:none !important; }
+  #usuario-actual-nombre{ max-width:78px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; display:inline-block; vertical-align:middle; font-size:13px !important; }
+  #tema-toggle-btn, #notif-campana-btn{ font-size:18px !important; padding:6px 2px; }
+  #notif-dropdown{ top:calc(60px + env(safe-area-inset-top, 0px)) !important; }
+  .umm-cerrar-movil{ display:block; width:100%; margin-top:10px; padding:10px; border-radius:8px; border:1px solid var(--line-strong); background:var(--card2); color:var(--red);
+    font-family:'Alegreya Sans',sans-serif; font-weight:700; font-size:14px; cursor:pointer; }
+  /* carteles de Copa Grillo y Partidos históricos en una sola línea */
+  .copa-banner, .historicos-acceso{ padding:9px 12px; gap:10px; margin-bottom:10px; min-height:48px; }
+  .copa-banner-txt small, .historicos-acceso small{ display:none; }
+  .copa-banner-ico, .historicos-acceso .ha-ico{ font-size:21px; }
+  .copa-banner-txt b{ font-size:19px !important; }
+  .historicos-acceso b{ font-size:15px; }
+  .copa-banner-ir{ font-size:15px; padding:5px 10px; }
+  /* letra mínima de 12 px */
+  .nav-inferior-item{ font-size:12px; }
+  .pill-count{ font-size:12px; }
+  thead th{ font-size:12px; }
+  .stat-card .label, .stat-card .sublabel, .leader-card .lc-cat, .leader-card .lc-min{ font-size:12px; }
+  .jc-stats{ font-size:12px; }
+  .jp-stat .jl, .jp-badge{ font-size:12px; }
+  .rank-extra, .rank-extra span, .rank-extra b{ font-size:12px !important; }
+  .sb-team .team-label{ font-size:12px; }
+  .fc-nombre{ font-size:12px; }
+  .fc-badge{ font-size:11px; }
+  .cal-item-dia small, .cal-ev.part, .cal-ev.copa{ font-size:12px !important; }
+  /* zonas para tocar de al menos 40 px */
+  .gl-share-btn{ min-height:40px; }
+  .rps-volver{ min-height:40px; }
+  .pj-filtro button{ min-height:40px; }
+  .grillo-dice .gd-otra{ padding:10px 0; }
+  .foro-caja-nueva button{ min-height:42px; }
+  /* simulador: buscador arriba y los dos botones repartidos abajo */
+  .sim-auto-lista label{ min-height:38px; font-size:14px; }
+  .sim-auto-lista input[type="checkbox"]{ width:22px; height:22px; }
+  .sim-buscador input{ flex:1 1 100%; }
+  .sim-buscador button{ flex:1 1 0; min-height:42px; }
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
@@ -3015,6 +3091,7 @@ body.tema-oscuro #panel-album{ --hoja:#2a231b; --hoja-dorso:#231d16; --hoja-bord
             <button class="auth-btn" id="umm-guardar-btn" style="margin-top:6px;">Guardar</button>
           </div>
           <span class="umm-editar-toggle" id="umm-editar-toggle">✏️ Editar mi perfil</span>
+          <button type="button" class="umm-cerrar-movil" id="umm-cerrar-sesion">🚪 Cerrar sesión</button>
           <div id="umm-google-wrap" style="display:none; margin-top:10px; padding-top:8px; border-top:1px solid var(--line);">
             <div class="umm-fila" id="umm-google-estado"></div>
             <button class="auth-btn auth-btn-google" id="umm-vincular-google" style="margin-top:4px; font-size:12px; padding:8px;"><svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span>Vincular con Google</span></button>
@@ -5254,6 +5331,8 @@ async function despuesDeLoguearse(){
     _cargaInicial.remove();
     iniciarApp();
   } catch(err){
+    console.error('Error al iniciar la página:', err);
+    if(!_cargaInicial.isConnected) document.body.appendChild(_cargaInicial);
     _cargaInicial.textContent = 'No se pudieron cargar los datos. Revisá tu conexión y volvé a intentar. (' + (err && err.message ? err.message : err) + ')';
   }
 }
@@ -5286,7 +5365,9 @@ async function verificarSesion(){
   await despuesDeLoguearse();
 }
 
-verificarSesion();
+// arranca recién cuando terminó de leerse todo el HTML (hay elementos al final de la página que el código necesita)
+if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', verificarSesion, { once:true });
+else verificarSesion();
 
 // Modo oscuro: se aplica apenas carga la página, sin esperar el login
 (function(){
@@ -5499,6 +5580,7 @@ if(LOGIN_REQUERIDO && !modoInvitado){
   _labelUsuario.style.display = 'inline';
   _labelUsuario.addEventListener('click', ()=>{ authOverlay.style.display = 'flex'; });
 }
+document.getElementById('umm-cerrar-sesion').addEventListener('click', ()=> _btnCerrarSesion.click());
 _btnCerrarSesion.addEventListener('click', async ()=>{
   await sbClient.auth.signOut();
   location.reload();
@@ -5535,6 +5617,8 @@ tabBtns.forEach(btn=>{
     cerrarCajonMenu();
     if(btn.dataset.tab === 'simulador') simAbrirPantalla();
     if(btn.dataset.tab === 'minijuegos') renderRankingMinijuegos();
+    if(typeof navSincronizar === 'function') navSincronizar(btn.dataset.tab);
+    if(btn.dataset.tab === 'partidos' && typeof matchChipsCentrar === 'function') matchChipsCentrar();
     if(btn.dataset.tab === 'calendario') renderCalendario();
     if(btn.dataset.tab !== 'inicio') history.pushState({ appNav:true }, '', location.pathname + location.search);
   });
@@ -5591,27 +5675,52 @@ function navInferiorMarcarActivo(id){
   document.querySelectorAll('.nav-inferior-item').forEach(i => i.classList.remove('active'));
   document.getElementById(id)?.classList.add('active');
 }
+// grupos de la barra de abajo (los mismos del menú): cada botón abre un panelcito con sus secciones
+const NAV_GRUPOS = {
+  liga:{ titulo:'Liga', items:[['estadisticas','📊','Estadísticas generales'],['partidos','⚽','Partidos'],['rankings','🏆','Rankings'],['jugadores','👤','Jugadores']] },
+  juegos:{ titulo:'Juegos', items:[['minijuegos','🎮','Minijuegos'],['carrera','🌟','Modo Carrera'],['grillobot','🤖','GrilloBot']] },
+  funciones:{ titulo:'Funciones', items:[['comparador','⚖️','Comparar jugadores'],['simulador','🪄','Simulador'],['comunicados','📢','Comunicados']] },
+  mas:{ titulo:'Más', items:[['foro','💬','Foro general'],['album','📖','Álbum GrilloLiga'],['fotosalbum','📷','Carga de imágenes para el álbum'],['calendario','📅','Calendario'],['menu','☰','Ver el menú completo']] }
+};
+const NAV_TAB_A_GRUPO = { inicio:'nav-inicio' };
+Object.entries(NAV_GRUPOS).forEach(([g, d]) => d.items.forEach(([t]) => { NAV_TAB_A_GRUPO[t] = 'nav-' + g; }));
+NAV_TAB_A_GRUPO.historicos = 'nav-liga'; NAV_TAB_A_GRUPO.copa = 'nav-liga';
+function navSincronizar(tab){ navInferiorMarcarActivo(NAV_TAB_A_GRUPO[tab] || 'nav-mas'); }
+const navHoja = document.getElementById('nav-hoja'), navHojaOverlay = document.getElementById('nav-hoja-overlay');
+function navCerrarHoja(){ navHoja.classList.remove('abierta'); navHojaOverlay.classList.remove('abierta'); }
+function navAbrirHoja(grupo){
+  const d = NAV_GRUPOS[grupo];
+  const actual = document.querySelector('.tab-btn.active')?.dataset.tab;
+  document.getElementById('nav-hoja-titulo').textContent = d.titulo;
+  const lista = document.getElementById('nav-hoja-lista');
+  lista.innerHTML = d.items.map(([t, ic, nombre]) => `<button type="button" class="nav-hoja-item${t === actual ? ' activo' : ''}" data-ir="${t}"><span class="nhi-ico">${ic}</span><span>${nombre}</span><span class="nhi-ir">›</span></button>`).join('');
+  lista.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', ()=>{
+    const t = b.dataset.ir;
+    navCerrarHoja();
+    if(t === 'menu'){ abrirCajonMenu(); return; }
+    if(t === 'carrera'){
+      document.querySelector('.tab-btn[data-tab="minijuegos"]')?.click();
+      setTimeout(()=> document.getElementById('mini-card-carrera')?.click(), 50);
+      return;
+    }
+    document.querySelector(`.tab-btn[data-tab="${t}"]`)?.click();
+    window.scrollTo({ top:0 });
+  }));
+  navHoja.classList.add('abierta'); navHojaOverlay.classList.add('abierta');
+  lista.querySelector('button')?.focus({ preventScroll:true });
+}
+navHojaOverlay.addEventListener('click', navCerrarHoja);
+document.addEventListener('keydown', e => { if(e.key === 'Escape' && navHoja.classList.contains('abierta')) navCerrarHoja(); });
 document.getElementById('nav-inicio').addEventListener('click', ()=>{
+  navCerrarHoja();
   document.querySelector('.tab-btn[data-tab="inicio"]')?.click();
-  navInferiorMarcarActivo('nav-inicio');
+  window.scrollTo({ top:0, behavior:'smooth' });
 });
-document.getElementById('nav-minijuegos').addEventListener('click', ()=>{
-  document.querySelector('.tab-btn[data-tab="minijuegos"]')?.click();
-  navInferiorMarcarActivo('nav-minijuegos');
-});
-document.getElementById('nav-carrera').addEventListener('click', ()=>{
-  document.querySelector('.tab-btn[data-tab="minijuegos"]')?.click();
-  setTimeout(()=> document.getElementById('mini-card-carrera')?.click(), 50);
-  navInferiorMarcarActivo('nav-carrera');
-});
-document.getElementById('nav-foro').addEventListener('click', ()=>{
-  document.querySelector('.tab-btn[data-tab="foro"]')?.click();
-  navInferiorMarcarActivo('nav-foro');
-});
-document.getElementById('nav-mas').addEventListener('click', ()=>{
-  abrirCajonMenu();
-  navInferiorMarcarActivo('nav-mas');
-});
+document.querySelectorAll('.nav-inferior-item[data-grupo]').forEach(b => b.addEventListener('click', ()=>{
+  const g = b.dataset.grupo;
+  if(navHoja.classList.contains('abierta') && document.getElementById('nav-hoja-titulo').textContent === NAV_GRUPOS[g].titulo){ navCerrarHoja(); return; }
+  navAbrirHoja(g);
+}));
 
 if(modoInvitado){
   const tabEstadisticas = document.querySelector('.tab-btn[data-tab="inicio"]');
@@ -6115,6 +6224,17 @@ function renderMatchChips(){
       renderScoreboard();
     });
     row.appendChild(chip);
+  });
+  matchChipsCentrar();
+}
+// deja a la vista el partido elegido en la fila de números (sin mover la página entera)
+function matchChipsCentrar(){
+  const row = document.getElementById('match-chips');
+  const activo = row && row.querySelector('.match-chip.active');
+  if(!activo) return;
+  requestAnimationFrame(()=>{
+    if(!row.clientWidth) return; // la sección está oculta: se centra al abrirla
+    row.scrollLeft = Math.max(0, activo.offsetLeft - row.offsetLeft - (row.clientWidth - activo.offsetWidth) / 2);
   });
 }
 
@@ -20248,6 +20368,7 @@ async function copaAbrir(origen){
   document.getElementById('copa-volver').textContent = copaOrigen === 'partidos' ? '← Volver a Partidos' : '← Volver a Estadísticas';
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-copa').classList.add('active');
+  if(typeof navSincronizar === 'function') navSincronizar('copa');
   window.scrollTo({ top:0, behavior:'smooth' });
   history.pushState({ appNav:true }, '', location.pathname + location.search);
   try{ await copaCargar(); copaRender(); }
@@ -20571,6 +20692,7 @@ function historicosAbrir(){
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.getElementById('panel-historicos').classList.add('active');
   tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === 'partidos'));
+  navSincronizar('historicos');
   window.scrollTo({ top:0, behavior:'smooth' });
   history.pushState({ appNav:true }, '', location.pathname + location.search);
 }
@@ -21252,12 +21374,18 @@ new MutationObserver(() => {
   <div class="fl-nombre" id="foto-lightbox-nombre"></div>
 </div>
 
-<nav id="nav-inferior">
+<div id="nav-hoja-overlay"></div>
+<div id="nav-hoja" role="dialog" aria-modal="true" aria-labelledby="nav-hoja-titulo">
+  <div class="nav-hoja-asa"></div>
+  <div class="nav-hoja-titulo" id="nav-hoja-titulo"></div>
+  <div class="nav-hoja-lista" id="nav-hoja-lista"></div>
+</div>
+<nav id="nav-inferior" aria-label="Navegación principal">
   <button class="nav-inferior-item active" id="nav-inicio" data-tab="inicio"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/></svg></span>Inicio</button>
-  <button class="nav-inferior-item" id="nav-minijuegos" data-tab="minijuegos"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span>Juegos</button>
-  <button class="nav-inferior-item" id="nav-carrera" data-tab="minijuegos"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></span>Carrera</button>
-  <button class="nav-inferior-item" id="nav-foro" data-tab="foro"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1.4-4.9A8.5 8.5 0 1 1 21 11.5z"/></svg></span>Foro</button>
-  <button class="nav-inferior-item" id="nav-mas"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span>Más</button>
+  <button class="nav-inferior-item" id="nav-liga" data-grupo="liga" aria-haspopup="dialog"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m12 7.5 3.8 2.8-1.4 4.5H9.6L8.2 10.3z"/></svg></span>Liga</button>
+  <button class="nav-inferior-item" id="nav-juegos" data-grupo="juegos" aria-haspopup="dialog"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5.5"/><path d="M7 10.5v4M5 12.5h4"/><circle cx="15.5" cy="11.5" r="1"/><circle cx="18" cy="14" r="1"/></svg></span>Juegos</button>
+  <button class="nav-inferior-item" id="nav-funciones" data-grupo="funciones" aria-haspopup="dialog"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span>Funciones</button>
+  <button class="nav-inferior-item" id="nav-mas" data-grupo="mas" aria-haspopup="dialog"><span class="nav-icono"><svg class="gl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg></span>Más</button>
 </nav>
 </body>
 </html>
